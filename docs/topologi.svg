@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="910" viewBox="0 0 1200 910" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="1200" height="910" fill="#FFFFFF"/>
+
+  <!-- Judul -->
+  <text x="30" y="48" font-size="26" font-weight="700" fill="#0B2342">Topologi Lab Jaringan Kantor</text>
+  <text x="30" y="74" font-size="15" fill="#5A6B80">MikroTik CHR (RouterOS 7) di VirtualBox · Dual-ISP Failover · VLAN · Firewall · Limit Bandwidth</text>
+
+  <!-- Internet -->
+  <rect x="510" y="100" width="180" height="46" rx="23" fill="#0B2342"/>
+  <text x="600" y="129" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">Internet</text>
+
+  <!-- Garis Internet ke ISP -->
+  <line x1="560" y1="146" x2="420" y2="190" stroke="#0B2342" stroke-width="2.5"/>
+  <line x1="640" y1="146" x2="780" y2="190" stroke="#8A97A8" stroke-width="2.5" stroke-dasharray="8 6"/>
+
+  <!-- ISP1 -->
+  <rect x="270" y="190" width="300" height="70" rx="10" fill="#FFFFFF" stroke="#0B2342" stroke-width="2"/>
+  <text x="420" y="218" font-size="16" font-weight="700" fill="#0B2342" text-anchor="middle">ISP1 · utama</text>
+  <text x="420" y="242" font-size="13" fill="#5A6B80" text-anchor="middle">NAT VirtualBox 10.0.2.0/24 · gw 10.0.2.2</text>
+
+  <!-- ISP2 -->
+  <rect x="630" y="190" width="300" height="70" rx="10" fill="#FFFFFF" stroke="#8A97A8" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="780" y="218" font-size="16" font-weight="700" fill="#5A6B80" text-anchor="middle">ISP2 · cadangan</text>
+  <text x="780" y="242" font-size="13" fill="#5A6B80" text-anchor="middle">NAT VirtualBox 10.0.3.0/24 · gw 10.0.3.2</text>
+
+  <!-- Garis ISP ke router -->
+  <line x1="420" y1="260" x2="500" y2="330" stroke="#0B2342" stroke-width="3"/>
+  <line x1="780" y1="260" x2="700" y2="330" stroke="#8A97A8" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="440" y="306" font-size="13" fill="#0B2342" text-anchor="end">ether1-isp1</text>
+  <text x="760" y="306" font-size="13" fill="#5A6B80">ether2-isp2</text>
+
+  <!-- R-KANTOR -->
+  <rect x="360" y="330" width="480" height="132" rx="14" fill="#0B2342"/>
+  <text x="600" y="364" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">R-KANTOR</text>
+  <text x="600" y="387" font-size="14" fill="#5CC8F0" text-anchor="middle">Router utama · MikroTik CHR</text>
+  <text x="600" y="416" font-size="13" fill="#E6EEF7" text-anchor="middle">Failover 2 ISP otomatis (recursive routing + netwatch)</text>
+  <text x="600" y="439" font-size="13" fill="#E6EEF7" text-anchor="middle">NAT · Firewall · DHCP &amp; DNS per VLAN · Limit tamu (PCQ)</text>
+
+  <!-- Trunk -->
+  <line x1="600" y1="462" x2="600" y2="540" stroke="#5CC8F0" stroke-width="6"/>
+  <text x="618" y="494" font-size="13" font-weight="700" fill="#0B2342">Trunk 802.1Q · VLAN 10, 20, 30, 99</text>
+  <text x="618" y="514" font-size="12" fill="#5A6B80">ether3-trunk ⇄ ether1-trunk</text>
+
+  <!-- SW-KANTOR -->
+  <rect x="360" y="540" width="480" height="92" rx="14" fill="#16365F"/>
+  <text x="600" y="576" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle">SW-KANTOR</text>
+  <text x="600" y="602" font-size="14" fill="#5CC8F0" text-anchor="middle">Switch · bridge VLAN filtering · RSTP</text>
+
+  <!-- Garis switch ke klien -->
+  <path d="M420 632 L420 660 L142 660 L142 712" fill="none" stroke="#2E86DE" stroke-width="3"/>
+  <path d="M540 632 L540 680 L447 680 L447 712" fill="none" stroke="#1E9E64" stroke-width="3"/>
+  <path d="M660 632 L660 680 L752 680 L752 712" fill="none" stroke="#E8912D" stroke-width="3"/>
+  <path d="M780 632 L780 660 L1057 660 L1057 712" fill="none" stroke="#7B5CD6" stroke-width="3"/>
+  <text x="150" y="654" font-size="12" fill="#2E86DE">ether2-staff</text>
+  <text x="455" y="702" font-size="12" fill="#1E9E64">ether3-keuangan</text>
+  <text x="744" y="702" font-size="12" fill="#E8912D" text-anchor="end">ether4-tamu</text>
+  <text x="1049" y="654" font-size="12" fill="#7B5CD6" text-anchor="end">ether5-admin</text>
+
+  <!-- Klien: Staff -->
+  <g>
+    <rect x="15" y="712" width="255" height="130" rx="10" fill="#FFFFFF" stroke="#2E86DE" stroke-width="2"/>
+    <rect x="15" y="712" width="255" height="8" rx="4" fill="#2E86DE"/>
+    <text x="142" y="746" font-size="15" font-weight="700" fill="#2E86DE" text-anchor="middle">VLAN 10 · Staff</text>
+    <text x="142" y="770" font-size="14" font-weight="600" fill="#0B2342" text-anchor="middle">PC-STAFF</text>
+    <text x="142" y="792" font-size="13" fill="#5A6B80" text-anchor="middle">192.168.10.0/24 · IP .10</text>
+    <text x="142" y="818" font-size="13" fill="#5A6B80" text-anchor="middle">Akses: internet</text>
+  </g>
+  <!-- Klien: Keuangan -->
+  <g>
+    <rect x="320" y="712" width="255" height="130" rx="10" fill="#FFFFFF" stroke="#1E9E64" stroke-width="2"/>
+    <rect x="320" y="712" width="255" height="8" rx="4" fill="#1E9E64"/>
+    <text x="447" y="746" font-size="15" font-weight="700" fill="#1E9E64" text-anchor="middle">VLAN 20 · Keuangan</text>
+    <text x="447" y="770" font-size="14" font-weight="600" fill="#0B2342" text-anchor="middle">PC-KEUANGAN</text>
+    <text x="447" y="792" font-size="13" fill="#5A6B80" text-anchor="middle">192.168.20.0/24 · IP .10</text>
+    <text x="447" y="818" font-size="13" fill="#5A6B80" text-anchor="middle">Akses: internet</text>
+  </g>
+  <!-- Klien: Tamu -->
+  <g>
+    <rect x="625" y="712" width="255" height="130" rx="10" fill="#FFFFFF" stroke="#E8912D" stroke-width="2"/>
+    <rect x="625" y="712" width="255" height="8" rx="4" fill="#E8912D"/>
+    <text x="752" y="746" font-size="15" font-weight="700" fill="#E8912D" text-anchor="middle">VLAN 30 · Tamu</text>
+    <text x="752" y="770" font-size="14" font-weight="600" fill="#0B2342" text-anchor="middle">PC-TAMU</text>
+    <text x="752" y="792" font-size="13" fill="#5A6B80" text-anchor="middle">192.168.30.0/24 · IP .10</text>
+    <text x="752" y="818" font-size="13" fill="#5A6B80" text-anchor="middle">Internet, maks 512 kbps</text>
+  </g>
+  <!-- Klien: Manajemen -->
+  <g>
+    <rect x="930" y="712" width="255" height="130" rx="10" fill="#FFFFFF" stroke="#7B5CD6" stroke-width="2"/>
+    <rect x="930" y="712" width="255" height="8" rx="4" fill="#7B5CD6"/>
+    <text x="1057" y="746" font-size="15" font-weight="700" fill="#7B5CD6" text-anchor="middle">VLAN 99 · Manajemen</text>
+    <text x="1057" y="770" font-size="14" font-weight="600" fill="#0B2342" text-anchor="middle">Laptop admin IT</text>
+    <text x="1057" y="792" font-size="13" fill="#5A6B80" text-anchor="middle">192.168.56.0/24 · IP .10</text>
+    <text x="1057" y="818" font-size="13" fill="#5A6B80" text-anchor="middle">Kelola router &amp; switch</text>
+  </g>
+
+  <!-- Keterangan -->
+  <line x1="30" y1="880" x2="70" y2="880" stroke="#8A97A8" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="80" y="885" font-size="13" fill="#5A6B80">jalur cadangan</text>
+  <text x="200" y="885" font-size="13" fill="#5A6B80">Lalu lintas antar-VLAN diblokir firewall. Hanya VLAN 99 yang boleh mengelola router dan switch.</text>
+</svg>

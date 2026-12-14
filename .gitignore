@@ -1,0 +1,7 @@
+# Image dan disk VM (besar, unduh sendiri dari mikrotik.com)
+*.vdi
+*.img
+*.zip
+*.sock
+.DS_Store
+__pycache__/
